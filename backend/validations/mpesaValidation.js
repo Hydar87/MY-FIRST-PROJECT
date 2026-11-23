@@ -1,25 +1,26 @@
 const Joi = require("joi");
 
 const stkPushSchema = Joi.object({
-  phoneNumber: Joi.string()
-    .trim()
-    .pattern(/^(\+254|254|0)(7|1)\d{8}$/)
-    .required()
-    .messages({
-      "string.empty": "Phone number is required",
-      "string.pattern.base": "Invalid Kenyan phone number",
-      "any.required": "Phone number is required",
-    }),
+    phoneNumber: Joi.string()
+        .trim()
+        .pattern(/^(\+254|254|0)(7|1)\d{8}$/)
+        .required()
+        .messages({
+            "string.empty": "Phone number is required",
+            "string.pattern.base": "Invalid Kenyan phone number",
+            "any.required": "Phone number is required",
+        }),
 
-  amount: Joi.number()
-    .integer()
-    .min(1)
-    .required()
-    .messages({
-      "number.base": "Amount must be a number",
-      "number.min": "Amount must be greater than zero",
-      "any.required": "Amount is required",
-    }),
+    package_id: Joi.number()
+        .integer()
+        .positive()
+        .required()
+        .messages({
+            "number.base": "Package ID must be a number",
+            "number.integer": "Package ID must be an integer",
+            "number.positive": "Package ID must be greater than zero",
+            "any.required": "Package ID is required",
+        }),
 });
 
 const callbackItemSchema = Joi.object({
