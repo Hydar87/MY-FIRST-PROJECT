@@ -3,7 +3,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
 const requestLogger = require("./middleware/requestLogger");
-const apiLimiter = require("./config/apiLimiter");     // Import global rate limiter
+const apiLimiter = require("./config/apiLimiter");  
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");

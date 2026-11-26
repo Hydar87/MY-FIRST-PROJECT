@@ -1,3 +1,5 @@
+
+
 const { Pool } = require('pg');
 require('dotenv').config();
 
@@ -10,5 +12,13 @@ const pool = new Pool({
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
 });
+
+pool.on('error', (err) => {
+  console.error('Idle pg client error (connection dropped/errored):', {
+    code: err.code,
+    message: err.message,
+  });
+})
+
 
 module.exports = pool;

@@ -48,7 +48,60 @@ const mpesaCallbackSchema = Joi.object({
   }).required(),
 });
 
+
+const c2bCommonSchema = Joi.object({
+    TransactionType: Joi.string().allow("", null),
+
+    TransID: Joi.string().trim().required(),
+
+    TransTime: Joi.string()
+        .pattern(/^\d{14}$/)
+        .required(),
+
+    TransAmount: Joi.number()
+        .positive()
+        .required(),
+
+    BusinessShortCode: Joi.string().required(),
+
+    BillRefNumber: Joi.string().allow("", null),
+
+    InvoiceNumber: Joi.string().allow("", null),
+
+    OrgAccountBalance: Joi.number()
+        .min(0)
+        .allow(null),
+
+    ThirdPartyTransID: Joi.string().allow("", null),
+
+    MSISDN: Joi.string()
+        .pattern(/^254\d{9}$/)
+        .required(),
+
+    FirstName: Joi.string().allow("", null),
+
+    MiddleName: Joi.string().allow("", null),
+
+    LastName: Joi.string().allow("", null)
+});
+
+const mpesaTransIdSchema = Joi.object({
+    transId: Joi.string()
+        .trim()
+        .uppercase()
+        .pattern(/^[A-Z0-9]{10}$/)
+        .required()
+        .messages({
+            "string.empty": "M-Pesa transaction ID is required",
+            "string.pattern.base": "Invalid M-Pesa transaction ID format",
+            "any.required": "M-Pesa transaction ID is required"
+        })
+});
+
+
 module.exports = {
   stkPushSchema,
   mpesaCallbackSchema,
+  c2bCommonSchema,
+  mpesaTransIdSchema,
 };
